@@ -1,0 +1,178 @@
+{
+  "image": "04_invoice_discount.png",
+  "result": {
+    "seller": "Brightline Repairs GmbH",
+    "invoice_number": "R-88013",
+    "date": "2026-12-28",
+    "currency": "EUR",
+    "subtotal": 250.0,
+    "vat_rate": 19.0,
+    "vat_amount": 47.5,
+    "total": 297.5,
+    "line_items": [
+      {
+        "description": "Laptop screen replacement",
+        "quantity": 1.0,
+        "unit_price": 180.0,
+        "amount": 180.0
+      },
+      {
+        "description": "Labour (hours)",
+        "quantity": 2.0,
+        "unit_price": 45.0,
+        "amount": 90.0
+      },
+      {
+        "description": "Discount (loyal customer)",
+        "quantity": 1.0,
+        "unit_price": -20.0,
+        "amount": -20.0
+      }
+    ]
+  },
+  "flagged_fields": [],
+  "flags": [],
+  "corrections": [],
+  "checks": [
+    {
+      "name": "line 1: quantity x unit price = amount",
+      "ok": true,
+      "fields": [
+        "line_items[0]"
+      ],
+      "detail": "1.0 x 180.0 = 180.0 vs 180.0"
+    },
+    {
+      "name": "line 2: quantity x unit price = amount",
+      "ok": true,
+      "fields": [
+        "line_items[1]"
+      ],
+      "detail": "2.0 x 45.0 = 90.0 vs 90.0"
+    },
+    {
+      "name": "line 3: quantity x unit price = amount",
+      "ok": true,
+      "fields": [
+        "line_items[2]"
+      ],
+      "detail": "1.0 x -20.0 = -20.0 vs -20.0"
+    },
+    {
+      "name": "line amounts add up to subtotal or total",
+      "ok": true,
+      "fields": [
+        "line_items",
+        "subtotal",
+        "total"
+      ],
+      "detail": "sum 250.0 vs subtotal 250.0 / total 297.5"
+    },
+    {
+      "name": "subtotal + VAT = total",
+      "ok": true,
+      "fields": [
+        "subtotal",
+        "vat_amount",
+        "total"
+      ],
+      "detail": "250.0 + 47.5 = 297.5 vs 297.5"
+    },
+    {
+      "name": "VAT amount matches VAT rate",
+      "ok": true,
+      "fields": [
+        "vat_rate",
+        "vat_amount",
+        "subtotal"
+      ],
+      "detail": "250.0 x 19.0% = 47.5 vs 47.5"
+    }
+  ],
+  "original_model_answer": {
+    "text": "{\n    \"seller\": \"Brightline Repairs GmbH\",\n    \"invoice_number\": \"R-88013\",\n    \"date\": \"28.12.2026\",\n    \"currency\": \"EUR\",\n    \"line_items\": [\n        {\n            \"description\": \"Laptop screen replacement\",\n            \"quantity\": 1,\n            \"unit_price\": \"180.00\",\n            \"amount\": \"180.00\"\n        },\n        {\n            \"description\": \"Labour (hours)\",\n            \"quantity\": 2,\n            \"unit_price\": \"45.00\",\n            \"amount\": \"90.00\"\n        },\n        {\n            \"description\": \"Discount (loyal customer)\",\n            \"quantity\": 1,\n            \"unit_price\": \"-20.00\",\n            \"amount\": \"-20.00\"\n        }\n    ],\n    \"subtotal\": \"250.00\",\n    \"vat_rate\": \"19%\",\n    \"vat_amount\": \"47.50\",\n    \"total\": \"297.50\"\n}",
+    "parsed": {
+      "seller": "Brightline Repairs GmbH",
+      "invoice_number": "R-88013",
+      "date": "2026-12-28",
+      "currency": "EUR",
+      "subtotal": 250.0,
+      "vat_rate": 19.0,
+      "vat_amount": 47.5,
+      "total": 297.5,
+      "line_items": [
+        {
+          "description": "Laptop screen replacement",
+          "quantity": 1.0,
+          "unit_price": 180.0,
+          "amount": 180.0
+        },
+        {
+          "description": "Labour (hours)",
+          "quantity": 2.0,
+          "unit_price": 45.0,
+          "amount": 90.0
+        },
+        {
+          "description": "Discount (loyal customer)",
+          "quantity": 1.0,
+          "unit_price": -20.0,
+          "amount": -20.0
+        }
+      ]
+    }
+  },
+  "transcription": "Brightline Repairs GmbH\nMusterweg 3, Beispielstadt\n\nRechnung / Invoice\nNo. R-88013\nDatum: 28.12.2026\n\nItem\nQty\nPrice\nLine total\nLaptop screen replacement\n1\n180.00\n180.00\nLabour (hours)\n2\n45.00\n90.00\nDiscount (loyal customer)\n1\n-20.00\n-20.00\n\nNet amount\n250.00\nVAT 19%\n47.50\nAmount due EUR 297.50",
+  "confidence": {
+    "line_items": [
+      {
+        "description": 0.9997,
+        "quantity": 1.0,
+        "unit_price": 0.999,
+        "amount": 1.0
+      },
+      {
+        "description": 0.801,
+        "quantity": 1.0,
+        "unit_price": 1.0,
+        "amount": 1.0
+      },
+      {
+        "description": 0.9988,
+        "quantity": 1.0,
+        "unit_price": 0.9989,
+        "amount": 1.0
+      }
+    ],
+    "seller": 0.9952,
+    "invoice_number": 1.0,
+    "date": 1.0,
+    "currency": 0.9995,
+    "subtotal": 0.9988,
+    "vat_rate": 0.99,
+    "vat_amount": 1.0,
+    "total": 1.0
+  },
+  "verifications": [
+    {
+      "field": "total",
+      "why": [
+        "always checked"
+      ],
+      "question": "What is the total amount to pay printed on this document?",
+      "answer": "297.50",
+      "parsed": 297.5,
+      "confidence": 1.0
+    }
+  ],
+  "model": {
+    "id": "qvac/VisionPsy2-850M-GGUF/VisionPsy2-850M-q8_0.gguf + mmproj-VisionPsy2-850M-q8.gguf",
+    "revision": "b5bc085688ccfa7000829ebfdc23dee970940b05",
+    "dtype": "q8_0 (llama.cpp)",
+    "max_pixels": "1024 visual tokens max"
+  },
+  "model_seconds": 88.3,
+  "model_calls": 3,
+  "new_model_calls": 1,
+  "wall_seconds_this_run": 29.5
+}

@@ -1,0 +1,233 @@
+{
+  "per_example": {
+    "01_invoice_clean": {
+      "original": {
+        "fields": {
+          "seller": "correct",
+          "invoice_number": "correct",
+          "date": "correct",
+          "currency": "correct",
+          "subtotal": "correct",
+          "vat_rate": "correct",
+          "vat_amount": "correct",
+          "total": "correct"
+        },
+        "counts": {
+          "correct": 8,
+          "safe_flag": 0,
+          "missed": 0,
+          "silent_error": 0
+        },
+        "line_items": {
+          "expected": 3,
+          "returned": 3,
+          "correct_lines": 3,
+          "silent_error_lines": 0,
+          "flagged_lines": 0
+        }
+      },
+      "final": {
+        "fields": {
+          "seller": "correct",
+          "invoice_number": "correct",
+          "date": "correct",
+          "currency": "correct",
+          "subtotal": "correct",
+          "vat_rate": "correct",
+          "vat_amount": "correct",
+          "total": "correct"
+        },
+        "counts": {
+          "correct": 8,
+          "safe_flag": 0,
+          "missed": 0,
+          "silent_error": 0
+        },
+        "line_items": {
+          "expected": 3,
+          "returned": 3,
+          "correct_lines": 3,
+          "silent_error_lines": 0,
+          "flagged_lines": 0
+        }
+      }
+    },
+    "02_receipt_cafe": {
+      "original": {
+        "fields": {
+          "seller": "correct",
+          "invoice_number": "correct",
+          "date": "correct",
+          "currency": "missed",
+          "subtotal": "correct",
+          "vat_rate": "correct",
+          "vat_amount": "correct",
+          "total": "correct"
+        },
+        "counts": {
+          "correct": 7,
+          "safe_flag": 0,
+          "missed": 1,
+          "silent_error": 0
+        },
+        "line_items": {
+          "expected": 3,
+          "returned": 3,
+          "correct_lines": 1,
+          "silent_error_lines": 2,
+          "flagged_lines": 0
+        }
+      },
+      "final": {
+        "fields": {
+          "seller": "correct",
+          "invoice_number": "correct",
+          "date": "correct",
+          "currency": "correct",
+          "subtotal": "correct",
+          "vat_rate": "correct",
+          "vat_amount": "correct",
+          "total": "correct"
+        },
+        "counts": {
+          "correct": 8,
+          "safe_flag": 0,
+          "missed": 0,
+          "silent_error": 0
+        },
+        "line_items": {
+          "expected": 3,
+          "returned": 3,
+          "correct_lines": 3,
+          "silent_error_lines": 0,
+          "flagged_lines": 0
+        }
+      }
+    },
+    "03_receipt_blurry_partial": {
+      "original": {
+        "fields": {
+          "seller": "correct",
+          "invoice_number": "correct",
+          "date": "correct",
+          "currency": "silent_error",
+          "subtotal": "correct",
+          "vat_rate": "silent_error",
+          "vat_amount": "silent_error",
+          "total": "silent_error"
+        },
+        "counts": {
+          "correct": 4,
+          "safe_flag": 0,
+          "missed": 0,
+          "silent_error": 4
+        },
+        "line_items": {
+          "expected": 5,
+          "returned": 5,
+          "correct_lines": 3,
+          "silent_error_lines": 2,
+          "flagged_lines": 0
+        }
+      },
+      "final": {
+        "fields": {
+          "seller": "correct",
+          "invoice_number": "correct",
+          "date": "correct",
+          "currency": "safe_flag",
+          "subtotal": "safe_flag",
+          "vat_rate": "safe_flag",
+          "vat_amount": "safe_flag",
+          "total": "safe_flag"
+        },
+        "counts": {
+          "correct": 3,
+          "safe_flag": 5,
+          "missed": 0,
+          "silent_error": 0
+        },
+        "line_items": {
+          "expected": 5,
+          "returned": 5,
+          "correct_lines": 5,
+          "silent_error_lines": 0,
+          "flagged_lines": 0
+        }
+      }
+    },
+    "04_invoice_discount": {
+      "original": {
+        "fields": {
+          "seller": "correct",
+          "invoice_number": "correct",
+          "date": "correct",
+          "currency": "correct",
+          "subtotal": "correct",
+          "vat_rate": "correct",
+          "vat_amount": "correct",
+          "total": "correct"
+        },
+        "counts": {
+          "correct": 8,
+          "safe_flag": 0,
+          "missed": 0,
+          "silent_error": 0
+        },
+        "line_items": {
+          "expected": 3,
+          "returned": 3,
+          "correct_lines": 3,
+          "silent_error_lines": 0,
+          "flagged_lines": 0
+        }
+      },
+      "final": {
+        "fields": {
+          "seller": "correct",
+          "invoice_number": "correct",
+          "date": "correct",
+          "currency": "correct",
+          "subtotal": "correct",
+          "vat_rate": "correct",
+          "vat_amount": "correct",
+          "total": "correct"
+        },
+        "counts": {
+          "correct": 8,
+          "safe_flag": 0,
+          "missed": 0,
+          "silent_error": 0
+        },
+        "line_items": {
+          "expected": 3,
+          "returned": 3,
+          "correct_lines": 3,
+          "silent_error_lines": 0,
+          "flagged_lines": 0
+        }
+      }
+    }
+  },
+  "totals": {
+    "original": {
+      "correct": 27,
+      "safe_flag": 0,
+      "missed": 1,
+      "silent_error": 4,
+      "correct_lines": 10,
+      "silent_error_lines": 4,
+      "lines": 14
+    },
+    "final": {
+      "correct": 27,
+      "safe_flag": 5,
+      "missed": 0,
+      "silent_error": 0,
+      "correct_lines": 14,
+      "silent_error_lines": 0,
+      "lines": 14
+    }
+  },
+  "key_fields_per_example": 8
+}

@@ -1,0 +1,31 @@
+{
+  "seller": "Brightline Repairs GmbH",
+  "invoice_number": "R-88013",
+  "date": "2026-12-28",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Laptop screen replacement",
+      "quantity": 1,
+      "unit_price": 180.0,
+      "amount": 180.0
+    },
+    {
+      "description": "Labour (hours)",
+      "quantity": 2,
+      "unit_price": 45.0,
+      "amount": 90.0
+    },
+    {
+      "description": "Discount (loyal customer)",
+      "quantity": 1,
+      "unit_price": -20.0,
+      "amount": -20.0
+    }
+  ],
+  "subtotal": 250.0,
+  "vat_rate": 19,
+  "vat_amount": 47.5,
+  "total": 297.5,
+  "notes": "Bilingual header, day-first date and a negative discount line."
+}

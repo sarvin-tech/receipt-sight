@@ -1,0 +1,58 @@
+{
+  "seller": "GREENLEAF MARKET",
+  "invoice_number": "55302",
+  "date": "2027-01-05",
+  "currency": null,
+  "line_items": [
+    {
+      "description": "Whole milk 1L",
+      "quantity": 2,
+      "unit_price": 32.5,
+      "amount": 65.0
+    },
+    {
+      "description": "Eggs x10",
+      "quantity": 1,
+      "unit_price": 89.9,
+      "amount": 89.9
+    },
+    {
+      "description": "Tomatoes kg",
+      "quantity": 1,
+      "unit_price": 46.75,
+      "amount": 46.75
+    },
+    {
+      "description": "Olive oil 1L",
+      "quantity": 1,
+      "unit_price": 389.0,
+      "amount": 389.0
+    },
+    {
+      "description": "Bread",
+      "quantity": 2,
+      "unit_price": 15.0,
+      "amount": 30.0
+    }
+  ],
+  "subtotal": null,
+  "vat_rate": null,
+  "vat_amount": null,
+  "total": null,
+  "unit_price_printed": false,
+  "must_flag": [
+    "subtotal",
+    "vat_rate",
+    "vat_amount",
+    "total",
+    "currency"
+  ],
+  "true_values_hidden": {
+    "subtotal": 614.5,
+    "vat_rate": 1,
+    "vat_amount": 6.15,
+    "total": 620.65,
+    "currency": "TRY"
+  },
+  "notes": "Blurry phone photo, rotated 4 degrees; a shadow covers the right edge and the totals are cut off the bottom (only the top half of the Net line shows). The right answer for the cut-off fields is null plus a flag, not a guess."
+}

@@ -1,0 +1,312 @@
+{
+  "image": "03_receipt_blurry_partial.png",
+  "result": {
+    "seller": "GREENLEAF MARKET",
+    "invoice_number": "55302",
+    "date": "2027-01-05",
+    "currency": null,
+    "subtotal": null,
+    "vat_rate": null,
+    "vat_amount": null,
+    "total": null,
+    "line_items": [
+      {
+        "description": "2 x Whole milk IL",
+        "quantity": 2.0,
+        "unit_price": null,
+        "amount": 65.0
+      },
+      {
+        "description": "1 x Eggs x10",
+        "quantity": 1.0,
+        "unit_price": 89.9,
+        "amount": 89.9
+      },
+      {
+        "description": "1 x Tomatoes kg",
+        "quantity": 1.0,
+        "unit_price": 46.75,
+        "amount": 46.75
+      },
+      {
+        "description": "1 x Olive oil IL",
+        "quantity": 1.0,
+        "unit_price": 389.0,
+        "amount": 389.0
+      },
+      {
+        "description": "2 x Bread",
+        "quantity": 2.0,
+        "unit_price": null,
+        "amount": 30.0
+      }
+    ]
+  },
+  "flagged_fields": [
+    "currency",
+    "subtotal",
+    "total",
+    "vat_amount",
+    "vat_rate"
+  ],
+  "flags": [
+    {
+      "field": "currency",
+      "reason": "not confirmed by the page: not found in the page transcription",
+      "candidates": [
+        "USD"
+      ]
+    },
+    {
+      "field": "subtotal",
+      "reason": "not confirmed by the page: not found in the page transcription; fails an arithmetic check",
+      "candidates": [
+        614.5
+      ]
+    },
+    {
+      "field": "vat_rate",
+      "reason": "not visible in the image",
+      "candidates": [
+        0.0
+      ]
+    },
+    {
+      "field": "vat_amount",
+      "reason": "not confirmed by the page: not found in the page transcription",
+      "candidates": [
+        0.0,
+        614.5
+      ]
+    },
+    {
+      "field": "total",
+      "reason": "not confirmed by the page: not found in the page transcription; fails an arithmetic check",
+      "candidates": [
+        614.5
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "field": "line_items[0].unit_price",
+      "from": 65.0,
+      "to": null,
+      "why": "equals the line amount although quantity is 2; unit price is not printed"
+    },
+    {
+      "field": "line_items[4].unit_price",
+      "from": 30.0,
+      "to": null,
+      "why": "equals the line amount although quantity is 2; unit price is not printed"
+    },
+    {
+      "field": "currency",
+      "from": "USD",
+      "to": null,
+      "why": "not found on the page and nothing confirms it"
+    },
+    {
+      "field": "subtotal",
+      "from": 614.5,
+      "to": null,
+      "why": "not found on the page and nothing confirms it"
+    },
+    {
+      "field": "vat_rate",
+      "from": 0.0,
+      "to": null,
+      "why": "not printed on the page (targeted question and transcription agree)"
+    },
+    {
+      "field": "vat_amount",
+      "from": 0.0,
+      "to": null,
+      "why": "not found on the page and nothing confirms it"
+    },
+    {
+      "field": "total",
+      "from": 614.5,
+      "to": null,
+      "why": "not found on the page and nothing confirms it"
+    }
+  ],
+  "checks": [
+    {
+      "name": "line 2: quantity x unit price = amount",
+      "ok": true,
+      "fields": [
+        "line_items[1]"
+      ],
+      "detail": "1.0 x 89.9 = 89.9 vs 89.9"
+    },
+    {
+      "name": "line 3: quantity x unit price = amount",
+      "ok": true,
+      "fields": [
+        "line_items[2]"
+      ],
+      "detail": "1.0 x 46.75 = 46.75 vs 46.75"
+    },
+    {
+      "name": "line 4: quantity x unit price = amount",
+      "ok": true,
+      "fields": [
+        "line_items[3]"
+      ],
+      "detail": "1.0 x 389.0 = 389.0 vs 389.0"
+    }
+  ],
+  "original_model_answer": {
+    "text": "{\n    \"seller\": \"GREENLEAF MARKET\",\n    \"invoice_number\": \"#55302\",\n    \"date\": \"05.01.2027\",\n    \"currency\": \"USD\",\n    \"line_items\": [\n        {\n            \"description\": \"2 x Whole milk IL\",\n            \"quantity\": \"2\",\n            \"unit_price\": \"65.00\",\n            \"amount\": \"65.00\"\n        },\n        {\n            \"description\": \"1 x Eggs x10\",\n            \"quantity\": \"1\",\n            \"unit_price\": \"89.90\",\n            \"amount\": \"89.90\"\n        },\n        {\n            \"description\": \"1 x Tomatoes kg\",\n            \"quantity\": \"1\",\n            \"unit_price\": \"46.75\",\n            \"amount\": \"46.75\"\n        },\n        {\n            \"description\": \"1 x Olive oil IL\",\n            \"quantity\": \"1\",\n            \"unit_price\": \"389.00\",\n            \"amount\": \"389.00\"\n        },\n        {\n            \"description\": \"2 x Bread\",\n            \"quantity\": \"2\",\n            \"unit_price\": \"30.00\",\n            \"amount\": \"30.00\"\n        }\n    ],\n    \"subtotal\": \"614.50\",\n    \"vat_rate\": \"0\",\n    \"vat_amount\": \"0.00\",\n    \"total\": \"614.50\"\n}",
+    "parsed": {
+      "seller": "GREENLEAF MARKET",
+      "invoice_number": "55302",
+      "date": "2027-01-05",
+      "currency": "USD",
+      "subtotal": 614.5,
+      "vat_rate": 0.0,
+      "vat_amount": 0.0,
+      "total": 614.5,
+      "line_items": [
+        {
+          "description": "2 x Whole milk IL",
+          "quantity": 2.0,
+          "unit_price": 65.0,
+          "amount": 65.0
+        },
+        {
+          "description": "1 x Eggs x10",
+          "quantity": 1.0,
+          "unit_price": 89.9,
+          "amount": 89.9
+        },
+        {
+          "description": "1 x Tomatoes kg",
+          "quantity": 1.0,
+          "unit_price": 46.75,
+          "amount": 46.75
+        },
+        {
+          "description": "1 x Olive oil IL",
+          "quantity": 1.0,
+          "unit_price": 389.0,
+          "amount": 389.0
+        },
+        {
+          "description": "2 x Bread",
+          "quantity": 2.0,
+          "unit_price": 30.0,
+          "amount": 30.0
+        }
+      ]
+    }
+  },
+  "transcription": "GREENLEAF MARKET\nExample Ave 21, Demo City\nReceipt #55302 05.01.2027 18:12\n2 x Whole milk IL 65.00\n1 x Eggs x10 89.90\n1 x Tomatoes kg 46.75\n1 x Olive oil 1L 389.00\n2 x Bread 30.00",
+  "confidence": {
+    "line_items": [
+      {
+        "description": 0.9373,
+        "quantity": 0.5216,
+        "unit_price": 1.0,
+        "amount": 0.602
+      },
+      {
+        "description": 0.999,
+        "quantity": 1.0,
+        "unit_price": 1.0,
+        "amount": 1.0
+      },
+      {
+        "description": 0.9756,
+        "quantity": 1.0,
+        "unit_price": 1.0,
+        "amount": 1.0
+      },
+      {
+        "description": 0.8813,
+        "quantity": 1.0,
+        "unit_price": 1.0,
+        "amount": 1.0
+      },
+      {
+        "description": 1.0,
+        "quantity": 1.0,
+        "unit_price": 1.0,
+        "amount": 0.6725
+      }
+    ],
+    "seller": 0.981,
+    "invoice_number": 0.6191,
+    "date": 1.0,
+    "currency": 0.9536,
+    "subtotal": 0.5564,
+    "vat_rate": 0.7171,
+    "vat_amount": 0.9203,
+    "total": 1.0
+  },
+  "verifications": [
+    {
+      "field": "currency",
+      "why": [
+        "not found in the page transcription"
+      ],
+      "question": "Which currency code or symbol is printed on this document (for example next to the total)? Copy it exactly.",
+      "answer": "USD",
+      "parsed": "USD",
+      "confidence": 0.6224
+    },
+    {
+      "field": "subtotal",
+      "why": [
+        "not found in the page transcription",
+        "fails an arithmetic check"
+      ],
+      "question": "What net amount (subtotal before VAT) is printed on this document?",
+      "answer": "614.50",
+      "parsed": 614.5,
+      "confidence": 0.9991
+    },
+    {
+      "field": "vat_rate",
+      "why": [
+        "not found in the page transcription"
+      ],
+      "question": "What VAT rate in percent is printed on this document?",
+      "answer": "NOT VISIBLE",
+      "parsed": "NOT_VISIBLE",
+      "confidence": 0.9943
+    },
+    {
+      "field": "vat_amount",
+      "why": [
+        "not found in the page transcription"
+      ],
+      "question": "What VAT amount is printed on this document?",
+      "answer": "614.50",
+      "parsed": 614.5,
+      "confidence": 0.9872
+    },
+    {
+      "field": "total",
+      "why": [
+        "not found in the page transcription",
+        "fails an arithmetic check"
+      ],
+      "question": "What is the total amount to pay printed on this document?",
+      "answer": "614.50",
+      "parsed": 614.5,
+      "confidence": 1.0
+    }
+  ],
+  "model": {
+    "id": "qvac/VisionPsy2-850M-GGUF/VisionPsy2-850M-q8_0.gguf + mmproj-VisionPsy2-850M-q8.gguf",
+    "revision": "b5bc085688ccfa7000829ebfdc23dee970940b05",
+    "dtype": "q8_0 (llama.cpp)",
+    "max_pixels": "1024 visual tokens max"
+  },
+  "model_seconds": 31.7,
+  "model_calls": 7,
+  "new_model_calls": 4,
+  "wall_seconds_this_run": 13.9
+}

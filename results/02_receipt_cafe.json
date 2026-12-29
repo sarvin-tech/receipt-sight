@@ -1,0 +1,191 @@
+{
+  "image": "02_receipt_cafe.png",
+  "result": {
+    "seller": "LUMEN BAKERY & CAFE",
+    "invoice_number": "1187",
+    "date": "2027-01-03",
+    "currency": "TRY",
+    "subtotal": 350.0,
+    "vat_rate": 10.0,
+    "vat_amount": 35.0,
+    "total": 385.0,
+    "line_items": [
+      {
+        "description": "Flat white",
+        "quantity": 2.0,
+        "unit_price": null,
+        "amount": 170.0
+      },
+      {
+        "description": "Simit",
+        "quantity": 3.0,
+        "unit_price": null,
+        "amount": 75.0
+      },
+      {
+        "description": "Cheesecake slice",
+        "quantity": 1.0,
+        "unit_price": 140.0,
+        "amount": 140.0
+      }
+    ]
+  },
+  "flagged_fields": [],
+  "flags": [],
+  "corrections": [
+    {
+      "field": "line_items[0].unit_price",
+      "from": 170.0,
+      "to": null,
+      "why": "equals the line amount although quantity is 2; unit price is not printed"
+    },
+    {
+      "field": "line_items[1].unit_price",
+      "from": 75.0,
+      "to": null,
+      "why": "equals the line amount although quantity is 3; unit price is not printed"
+    },
+    {
+      "field": "currency",
+      "from": null,
+      "to": "TRY",
+      "why": "the only currency code/symbol in the page transcription"
+    }
+  ],
+  "checks": [
+    {
+      "name": "line 3: quantity x unit price = amount",
+      "ok": true,
+      "fields": [
+        "line_items[2]"
+      ],
+      "detail": "1.0 x 140.0 = 140.0 vs 140.0"
+    },
+    {
+      "name": "line amounts add up to subtotal or total",
+      "ok": true,
+      "fields": [
+        "line_items",
+        "subtotal",
+        "total"
+      ],
+      "detail": "sum 385.0 vs subtotal 350.0 / total 385.0"
+    },
+    {
+      "name": "subtotal + VAT = total",
+      "ok": true,
+      "fields": [
+        "subtotal",
+        "vat_amount",
+        "total"
+      ],
+      "detail": "350.0 + 35.0 = 385.0 vs 385.0"
+    },
+    {
+      "name": "VAT amount matches VAT rate",
+      "ok": true,
+      "fields": [
+        "vat_rate",
+        "vat_amount",
+        "subtotal"
+      ],
+      "detail": "350.0 x 10.0% = 35.0 vs 35.0"
+    }
+  ],
+  "original_model_answer": {
+    "text": "{\n    \"seller\": \"LUMEN BAKERY & CAFE\",\n    \"invoice_number\": \"1187\",\n    \"date\": \"03.01.2027\",\n    \"currency\": \"000\",\n    \"line_items\": [\n        {\"description\": \"Flat white\", \"quantity\": \"2\", \"unit_price\": \"170.00\", \"amount\": \"170.00\"},\n        {\"description\": \"Simit\", \"quantity\": \"3\", \"unit_price\": \"75.00\", \"amount\": \"75.00\"},\n        {\"description\": \"Cheesecake slice\", \"quantity\": \"1\", \"unit_price\": \"140.00\", \"amount\": \"140.00\"}\n    ],\n    \"subtotal\": \"350.00\",\n    \"vat_rate\": \"10%\",\n    \"vat_amount\": \"35.00\",\n    \"total\": \"385.00\"\n}",
+    "parsed": {
+      "seller": "LUMEN BAKERY & CAFE",
+      "invoice_number": "1187",
+      "date": "2027-01-03",
+      "currency": null,
+      "subtotal": 350.0,
+      "vat_rate": 10.0,
+      "vat_amount": 35.0,
+      "total": 385.0,
+      "line_items": [
+        {
+          "description": "Flat white",
+          "quantity": 2.0,
+          "unit_price": 170.0,
+          "amount": 170.0
+        },
+        {
+          "description": "Simit",
+          "quantity": 3.0,
+          "unit_price": 75.0,
+          "amount": 75.0
+        },
+        {
+          "description": "Cheesecake slice",
+          "quantity": 1.0,
+          "unit_price": 140.0,
+          "amount": 140.0
+        }
+      ]
+    }
+  },
+  "transcription": "LUMEN BAKERY & CAFE\nDemo Street 7, Sample Town\n____________________\nReceipt #1187 03.01.2027 09:41\n2 x Flat white 170.00\n3 x Simit 75.00\n1 x Cheesecake slice 140.00\nNet 350.00\nVAT 10% incl. 35.00\nTOTAL TRY 385.00\nCARD 385.00\nThank you, see you again!",
+  "confidence": {
+    "line_items": [
+      {
+        "description": 0.9482,
+        "quantity": 0.9878,
+        "unit_price": 1.0,
+        "amount": 0.9999
+      },
+      {
+        "description": 0.9979,
+        "quantity": 1.0,
+        "unit_price": 1.0,
+        "amount": 1.0
+      },
+      {
+        "description": 0.9489,
+        "quantity": 1.0,
+        "unit_price": 1.0,
+        "amount": 1.0
+      }
+    ],
+    "seller": 0.9499,
+    "invoice_number": 0.9772,
+    "date": 1.0,
+    "currency": 0.5989,
+    "subtotal": 0.995,
+    "vat_rate": 0.7523,
+    "vat_amount": 1.0,
+    "total": 1.0
+  },
+  "verifications": [
+    {
+      "field": "currency",
+      "why": [
+        "missing in pass 1"
+      ],
+      "question": "Which currency code or symbol is printed on this document (for example next to the total)? Copy it exactly.",
+      "answer": "0.00",
+      "parsed": null,
+      "confidence": 0.5289
+    },
+    {
+      "field": "total",
+      "why": [
+        "always checked"
+      ],
+      "question": "What is the total amount to pay printed on this document?",
+      "answer": "385.00",
+      "parsed": 385.0,
+      "confidence": 1.0
+    }
+  ],
+  "model": {
+    "id": "qvac/VisionPsy2-850M-GGUF/VisionPsy2-850M-q8_0.gguf + mmproj-VisionPsy2-850M-q8.gguf",
+    "revision": "b5bc085688ccfa7000829ebfdc23dee970940b05",
+    "dtype": "q8_0 (llama.cpp)",
+    "max_pixels": "1024 visual tokens max"
+  },
+  "model_seconds": 48.4,
+  "model_calls": 5,
+  "new_model_calls": 2,
+  "wall_seconds_this_run": 18.6
+}

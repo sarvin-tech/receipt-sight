@@ -1,0 +1,32 @@
+{
+  "seller": "LUMEN BAKERY & CAFE",
+  "invoice_number": "1187",
+  "date": "2027-01-03",
+  "currency": "TRY",
+  "line_items": [
+    {
+      "description": "Flat white",
+      "quantity": 2,
+      "unit_price": 85.0,
+      "amount": 170.0
+    },
+    {
+      "description": "Simit",
+      "quantity": 3,
+      "unit_price": 25.0,
+      "amount": 75.0
+    },
+    {
+      "description": "Cheesecake slice",
+      "quantity": 1,
+      "unit_price": 140.0,
+      "amount": 140.0
+    }
+  ],
+  "subtotal": 350.0,
+  "vat_rate": 10,
+  "vat_amount": 35.0,
+  "total": 385.0,
+  "unit_price_printed": false,
+  "notes": "Thermal receipt; prices include VAT, so subtotal is the net amount. Unit prices are not printed (only quantity and line amount)."
+}

@@ -1,0 +1,31 @@
+{
+  "seller": "Northwind Office Supply Ltd.",
+  "invoice_number": "INV-2027-0042",
+  "date": "2027-01-04",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "A4 copy paper, 500 sheets",
+      "quantity": 10,
+      "unit_price": 4.5,
+      "amount": 45.0
+    },
+    {
+      "description": "Black ballpoint pens, box of 50",
+      "quantity": 2,
+      "unit_price": 12.0,
+      "amount": 24.0
+    },
+    {
+      "description": "Desk organiser, bamboo",
+      "quantity": 1,
+      "unit_price": 23.9,
+      "amount": 23.9
+    }
+  ],
+  "subtotal": 92.9,
+  "vat_rate": 20,
+  "vat_amount": 18.58,
+  "total": 111.48,
+  "notes": "Clean, printed A4 invoice. Every field is visible."
+}
